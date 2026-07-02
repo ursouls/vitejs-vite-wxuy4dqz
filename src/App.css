@@ -1,0 +1,168 @@
+.app {
+  padding: 16px;
+  max-width: 420px;
+  margin: 0 auto;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+
+  background: var(--bg);
+  min-height: 100vh;
+  color: var(--text);
+
+  /* 🔥 GLOBAL SPACING SYSTEM */
+  --gap: 10px;
+}
+
+/* THEME */
+:root {
+  --bg: #f2f2f7;
+  --card: #ffffff;
+  --text: #1c1c1e;
+  --muted: #e5e5ea;
+  --accent: rgba(52,199,89,0.25);
+  --verse-border: rgba(0,0,0,0.2);
+}
+
+[data-theme="dark"] {
+  --bg: #0f0f10;
+  --card: #1c1c1e;
+  --text: #f5f5f7;
+  --muted: #2c2c2e;
+  --accent: rgba(52,199,89,0.25);
+  --verse-border: rgba(255,255,255,0.2);
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.hamburger {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* CHAPTER CARD */
+.chapterCard {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 18px;
+
+  margin-bottom: var(--gap); /* 🔥 unified spacing */
+}
+
+/* PROGRESS */
+.chapterTop {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.percent {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.progressBar {
+  height: 6px;
+  background: var(--muted);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: rgba(52,199,89,0.85);
+  transition: width 0.3s ease;
+}
+
+/* DROPDOWN */
+.dropdown {
+  display: block;
+  width: 100%;
+
+  padding-top: var(--gap);
+  padding-bottom: var(--gap);
+}
+
+/* VERSE GRID */
+.verseGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  width: 100%;
+  margin-top: 0;
+}
+
+/* VERSE BOX */
+.verseBox {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 10px;
+  background: var(--muted);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 12px;
+  border: 1px solid var(--verse-border);
+}
+
+.verseBox.done {
+  background: var(--accent);
+}
+
+/* MENU */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 1000;
+}
+
+.sideMenu {
+  position: fixed;
+  top: 0;
+  right: -260px;
+
+  width: 240px;
+  height: 100%;
+
+  background: #fff;
+  padding: 16px;
+
+  z-index: 1100;
+
+  transition: 0.25s;
+}
+
+[data-theme="dark"] .sideMenu {
+  background: #1c1c1e;
+}
+
+.sideMenu.open {
+  right: 0;
+}
+
+.menuItem {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--muted);
+  margin-bottom: 8px;
+}
+
+.cardScreen {
+  margin-top: 10px;
+}
